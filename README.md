@@ -153,6 +153,11 @@ Open `http://localhost:8000` in a modern WebGL-capable browser.
 
 ---
 
+## Deployed URL
+---
+https://riftrun.netlify.app/
+---
+
 ## Camera Privacy
 
 All webcam video is processed locally inside your browser using MediaPipe Hands to compute hand landmark coordinates. No video, images, or personal data are recorded, stored, or transmitted to any server.

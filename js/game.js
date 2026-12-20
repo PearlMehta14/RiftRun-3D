@@ -242,10 +242,9 @@ export function createGame({
     const el = document.createElement('div');
     el.id = 'perf-stats';
     el.style.cssText =
-      'position:fixed;bottom:calc(48px + env(safe-area-inset-bottom));left:12px;z-index:40;' +
-      'max-width:calc(100vw - 24px);padding:4px 8px;border-radius:6px;' +
+      'position:fixed;bottom:48px;left:12px;z-index:40;padding:4px 8px;border-radius:6px;' +
       'background:rgba(5,10,20,0.82);color:#7bf3d6;font:11px/1.3 ui-monospace,monospace;' +
-      'pointer-events:none;border:1px solid rgba(123,243,214,0.3);word-break:break-word';
+      'pointer-events:none;border:1px solid rgba(123,243,214,0.3)';
     el.textContent = 'PERF collecting…';
     document.body.append(el);
     perfOverlayEl = el;
@@ -338,17 +337,10 @@ export function createGame({
     effects.clear();
     cross.visible = false;
     aimLaser.visible = false;
-    lastLaserX = NaN;
-    lastLaserY = NaN;
-    lastLaserHalfY = NaN;
   }
 
   function resetRun() {
     state.trackingNotice = '';
-    pendingCursorFrameTime = 0;
-    cursorLatencyMs = 0;
-    cursorLatencySamples.length = 0;
-    avgCursorLatencyMs = 0;
     clearGame();
     state.score = 0;
     state.lives = GAME_CONFIG.initialLives;
@@ -795,9 +787,6 @@ export function createGame({
     if (perfOverlayEl) {
       perfOverlayEl.remove();
       perfOverlayEl = null;
-    }
-    if (typeof window !== 'undefined' && '__riftPerf' in window) {
-      delete window.__riftPerf;
     }
     window.removeEventListener('resize', handleResize);
     window.removeEventListener('keydown', handleKeyDown);

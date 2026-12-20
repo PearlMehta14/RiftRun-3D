@@ -411,11 +411,44 @@ h2 {
 
   #video {
     width: 95px;
-    bottom: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
   }
 
   #hint {
     font-size: 11px;
+    max-width: calc(100vw - 130px);
+  }
+}
+
+/* Responsive: very narrow portrait phones (e.g. 320px - 420px) */
+@media (max-width: 420px) {
+  #hud {
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    padding: 5px 6px;
+  }
+
+  .stat strong {
+    font-size: 14px;
+  }
+
+  .tool {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  #notice {
+    top: 108px;
+  }
+
+  #video {
+    width: 84px;
+  }
+
+  #hint {
+    max-width: calc(100vw - 116px);
   }
 }
 
@@ -442,8 +475,12 @@ h2 {
     margin-top: 10px;
   }
 
+  #notice {
+    top: 64px;
+  }
+
   #video {
-    width: 100px;
-    bottom: 94px;
+    width: 96px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
   }
 }
